@@ -1,6 +1,7 @@
 import {S,MAIN} from '../state.js';
 import {$} from '../util.js';
 import {CLS,ORDER,PIECE_URL} from '../config.js';
+import {copyPgn,downloadPgn} from '../exportPgn.js';
 import {isJoke} from '../classification/jokes.js';
 import {gameAccuracy,accColor,blendAcc,ratingFromAcc} from '../accuracy.js';
 import {phasesFor} from '../phase.js';
@@ -54,6 +55,15 @@ export function renderSummary(){
   add(row('Accuracy',box(ga.w?ga.w.acc.toFixed(1):'–','w'),null,box(ga.b?ga.b.acc.toFixed(1):'–','b'),'boxes'));
   add(row('Game Rating',box(ga.w?String(ratingFromAcc(ga.w.acc)):'–','w'),null,box(ga.b?String(ratingFromAcc(ga.b.acc)):'–','b'),'boxes'));
 
+  // opening name: the last named line the game followed (from openings.txt)
+  const bk=MAIN.book||S.book,named=bk&&bk.filter(b=>b&&b.opening).pop();
+  if(named){
+    const m=named.opening.match(/^([A-E]\d\d)\s+(.*)$/),d=el('div','sopen');
+    if(m)d.append(el('b','eco',m[1]));
+    d.append(el('span','oname',m?m[2]:named.opening));
+    add(d);
+  }
+
   const cnt={w:{},b:{}};
   MAIN.moves.forEach((m,k)=>{const c=MAIN.cls[k+1];if(c)cnt[m.color][c.k]=(cnt[m.color][c.k]||0)+1});
   body.appendChild(el('hr','sdiv'));
@@ -73,7 +83,11 @@ export function renderSummary(){
     };
     add(row(name,cell('w'),null,cell('b'),'phase'));
   });
-  body.appendChild(el('div','hint','Ratings are rough estimates from accuracy, not real Elo. Phases are split by material and development; each icon grades the phase accuracy.'));
+  const acts=el('div','sacts'),mk=(t,fn)=>{const b=el('button','mini',t);b.type='button';b.onclick=fn;acts.append(b);return b};
+  const cp=mk('Copy PGN',async()=>{const ok=await copyPgn();cp.textContent=ok?'Copied':'Copy failed';setTimeout(()=>cp.textContent='Copy PGN',1500)});
+  mk('Download PGN',downloadPgn);
+  body.appendChild(acts);
+  body.appendChild(el('div','hint','The exported PGN keeps the classifications, evals and clocks, and reopens with the same classifications. Ratings are rough estimates from accuracy, not real Elo. Phases are split by material and development; each icon grades the phase accuracy.'));
   $('summaryCard').hidden=false;
   updateCursor();
 }
