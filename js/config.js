@@ -105,7 +105,7 @@ export const CFG={
     inaccuracy:65,   // Inaccuracy: below 75 (goodFloor) and >= 65
     mistake:40,      // Mistake: below 65 and >= 40;  Blunder: below 40
   },
-  tricky:{on:true, goodShare:.10, within:10, trapDrop:20, lines:3},   // Tricky: <10% of the opponent's replies are good (engine lines within `within` win% of the best), a capture that loses by `trapDrop`+ counts as a trap
+  tricky:{on:true, trapDrop:20, trapMinWin:55, maxBaits:2},   // Tricky = a trap: taking a tempting capture costs the opponent `trapDrop`+ win% and leaves you at `trapMinWin`%+; at most `maxBaits` captures are searched per move
   swing:10,            // Great: the move changed the outcome by at least this much win%...
   onlyMove:10,         // ...or it beat the next-best move by at least this much
   altWon:97,           // the alternative was already completely winning: nothing special about the move

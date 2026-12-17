@@ -14,6 +14,7 @@ import {renderBar,renderLines} from './ui/panels.js';
 import {renderSummary} from './ui/summary.js';
 import {flushLines,liveAnalyze} from './live.js';
 import {saveCurrent} from './saved.js';
+import {baitCandidates,ELIGIBLE} from './classification/tricky.js';
 import {sfx} from './sound.js';
 import {resetFx} from './ui/fx.js';
 
@@ -53,6 +54,35 @@ export function syncPause(){
   const lp=$('ldPause');if(lp)setBtn(lp,S.paused?'play':'pause',S.paused?'Resume':'Pause');
 }
 const bookNote=()=>'Book: '+(S.bookSrc==='openings'?'openings.txt':'built-in list (openings.txt not found)');
+/* Trap search for Tricky moves (see classification/tricky.js). A first classification says which moves are decent enough to be Tricky;
+   for those, the opponent's tempting captures that are not the engine's best reply are searched (one ply deeper than the move itself, so
+   depth-1) unless the engine's own lines already cover them. The result goes to M.bait[i] = {c: baits, e: {uci: line}}. */
+async function trapPass(run,M,pool){
+  if(!CFG.tricky||!CFG.tricky.on)return;
+  M.bait=[];withLine(M,classifyAll);
+  const todo=[];
+  for(let i=1;i<M.fens.length;i++){
+    const c=M.cls[i],B=M.P[i];
+    if(!c||!ELIGIBLE.includes(c.k)||!B||!B.length)continue;
+    let cs;try{cs=baitCandidates(M.fens[i],B[0].pv&&B[0].pv[0])}catch(e){continue}
+    if(!cs.length)continue;
+    M.bait[i]={c:cs.map(x=>x.uci),e:{}};
+    cs.forEach(x=>{if(!B.some(l=>l.pv&&l.pv[0]===x.uci))todo.push({i,uci:x.uci,fen:x.fen})});
+  }
+  if(!todo.length)return;
+  const d=Math.max(6,CFG.depth-1);let next=0,done=0;
+  await Promise.all(pool.map(async w=>{
+    while(S.run===run){
+      const j=next++;if(j>=todo.length)return;
+      const t=todo[j];
+      let lines=terminal(t.fen);
+      if(!lines){lines=await searchGate(w,t.fen,d,run);if(lines===null)return}
+      const l=lines&&lines[0];
+      if(l)M.bait[t.i].e[t.uci]={v:l.v,mate:l.mate==null?null:l.mate,depth:l.depth,pv:(l.pv||[]).slice(0,4)};
+      done++;setStatus(`Looking for traps… ${done}/${todo.length}`);
+    }
+  }));
+}
 export async function analyze(){
   if(!POOL[0]||!POOL[0].ready){setStatus('Engine is still loading…');return}
   if(!loadPgn())return;                                   // also cancels any analysis that is still running
@@ -86,6 +116,8 @@ export async function analyze(){
   const size=Math.ceil(total/nW),jobs=[];
   for(let k=0;k<nW;k++){const a=start+k*size,b=Math.min(n-1,a+size-1);if(a<=b)jobs.push(segment(pool[k],a,b))}
   await Promise.all(jobs);
+  if(S.run!==run)return;
+  await trapPass(run,M,pool);
   if(S.run!==run)return;
   S.batch=false;
   withLine(M,classifyAll);M.nextCls=M.fens.length;S.done=true;
