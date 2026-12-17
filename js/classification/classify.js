@@ -6,6 +6,7 @@ import {getIsPieceSacrifice,isSimplePieceRecapture} from './pieces.js';
 import {unsafePieceBrilliant} from './brilliant.js';
 import {isDiscoveredCheck} from './safety.js';
 import {jokeFor} from './jokes.js';
+import {trickyMove} from './tricky.js';
 
 /* ---------- Move classification ----------
    Port of Chesskit's getMovesClassification (GuillaumeSD/Chesskit, src/lib/engine/helpers/moveClassification.ts),
@@ -164,6 +165,10 @@ export function classify(i){
   const prev=S.cls[i-1],prevErr=!!prev&&['inaccuracy','mistake','blunder','miss'].includes(prev.k);
   if(['inaccuracy','mistake'].includes(k)&&prevErr&&wb>=CFG.miss.before&&wa>=CFG.miss.after)return res('miss');
   if(CFG.miss.mate&&['good','inaccuracy','mistake'].includes(k)&&A[0].mate!=null&&sg*A[0].mate>0&&!(B[0].mate!=null&&sg*B[0].mate>0)&&wa>=50)return res('miss');
+  if(k==='good'||k==='inaccuracy'){                                  // Tricky: a decent move that sets the opponent a hard problem (see tricky.js)
+    let sac=false;try{sac=getIsPieceSacrifice(S.fens[i-1],played,captureFirst(B,mv)[0].pv)}catch(e){}
+    if(trickyMove({fenBefore:S.fens[i-1],fenAfter:S.fens[i],mv,B,white,sacrifice:sac}))return res('tricky');
+  }
   return res(k);
 }
 // Manual classification (set from the move list's context menu) wins over the engine's verdict.

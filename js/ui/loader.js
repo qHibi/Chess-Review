@@ -19,12 +19,12 @@ function buildTable(){
   const hd=el('div','ld-r ld-h');
   hd.append(el('span'),el('span','ld-n',(H.White||'White').slice(0,14)),el('span','ld-n',(H.Black||'Black').slice(0,14)));
   t.appendChild(hd);
-  ORDER.forEach(k=>{
-    const r=el('div','ld-r'),lab=el('span','ld-l');
+  ORDER.forEach((k,n)=>{
+    const r=el('div','ld-r pend'),lab=el('span','ld-l');r.style.setProperty('--n',n);
     lab.append(iconNode(k,'',20),el('span','',CLS[k].label));
     const w=el('b','ld-c zero','0'),b=el('b','ld-c zero','0');
     r.style.setProperty('--c',CLS[k].color);r.append(lab,w,b);t.appendChild(r);
-    rows[k]={w,b,vw:0,vb:0};
+    rows[k]={w,b,vw:0,vb:0,r};
   });
 }
 // win% (white's view) of each position: the engine result, 50 for book positions that have no search, null = not analyzed yet
@@ -70,6 +70,8 @@ function paint(){
       if(v!==r[vk]){r[vk]=v;e.textContent=v;e.classList.toggle('zero',!v);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
     });
   });
+  // a class nobody has been given yet (while the game is still being analysed) flashes: its icon fades 0 -> 80%, each one at its own phase
+  ORDER.forEach(k=>{const r=rows[k];if(r)r.r.classList.toggle('pend',!done&&!r.vw&&!r.vb)});
   $('ldPct').textContent=Math.round(pct)+'%';$('ldBar').style.width=pct+'%';
   $('ldSub').textContent=`${(S.headers&&S.headers.White)||'White'} vs ${(S.headers&&S.headers.Black)||'Black'} · ${n}/${MAIN.moves.length} moves classified`;
 }

@@ -30,3 +30,9 @@
 .ld-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media(max-width:700px){.ld-main{grid-template-columns:1fr}.ld-pct{font-size:28px}.ld-title{font-size:18px}}
 html.calm .loader,html.calm .ld-card{animation:none!important;transition:none!important}
+
+/* classes that have not been given to any move yet flash while the analysis runs; the phase is staggered per row so they never blink together */
+@keyframes ldFlash{0%,100%{opacity:0}50%{opacity:.8}}
+.ld-r.pend .ico{animation:ldFlash 1.9s ease-in-out infinite;animation-delay:calc(var(--n,0) * -.43s)}
+html.calm .ld-r.pend .ico{animation:none;opacity:.5}
+@media(prefers-reduced-motion:reduce){.ld-r.pend .ico{animation:none;opacity:.5}}
