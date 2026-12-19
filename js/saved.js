@@ -30,7 +30,6 @@ export function saveCurrent(depth){
     id:idOf(),pgn:S.pgnText,white:H.White||'White',black:H.Black||'Black',result:H.Result||'',
     wr:H.WhiteElo||'',br:H.BlackElo||'',date:Date.now(),depth:depth||CFG.depth,n:MAIN.moves.length,
     acc:[ga.w?ga.w.acc:null,ga.b?ga.b.acc:null],over:S.over||{},flip:!!S.flip,
-    bait:MAIN.bait.map(b=>b||null),
     P:MAIN.P.map(ls=>ls&&ls.length?ls.map(l=>({v:+l.v.toFixed(3),m:l.mate==null?undefined:l.mate,d:l.depth,pv:(l.pv||[]).slice(0,PV_KEEP)})):null),
   };
   const list=read().filter(x=>x.id!==e.id);list.unshift(e);
@@ -45,7 +44,7 @@ export function openSaved(id){
   if(!loadPgn())return false;
   Object.assign(S.over,e.over||{});                                  // keep manual changes, PGN-written ones are already in
   e.P.forEach((ls,i)=>{if(ls)MAIN.P[i]=ls.map(l=>({v:l.v,mate:l.m==null?null:l.m,depth:l.d,pv:l.pv}))});
-  MAIN.todo=[];MAIN.bait=e.bait||[];
+  MAIN.todo=[];
   withLine(MAIN,classifyAll);MAIN.nextCls=MAIN.fens.length;S.done=true;S.flip=!!e.flip;
   showScreen('analysis');
   renderMoves();renderSummary();render();renderLines();

@@ -35,10 +35,10 @@ export const OPENINGS_URL = 'openings.txt';  // tab-separated: eco, name, pgn, u
 export const CLS = {
   brilliant:  {label:'Brilliant',  color:'#26C2A3', sym:'!!'},
   great:      {label:'Great',      color:'#749BBF', sym:'!'},
+  tricky:     {label:'Tricky',     color:'#7962FA', sym:'!?'},
   best:       {label:'Best',       color:'#81B64C', sym:'★'},
   excellent:  {label:'Excellent',  color:'#81B64C', sym:'✓'},
   good:       {label:'Good',       color:'#C6E8A0', sym:'✓'},
-  tricky:     {label:'Tricky',     color:'#7962FA', sym:'!?'},
   inaccuracy: {label:'Inaccuracy', color:'#F7C631', sym:'?!'},
   miss:       {label:'Miss',       color:'#FF7769', sym:'×'},
   mistake:    {label:'Mistake',    color:'#FFAE64', sym:'?'},
@@ -47,7 +47,7 @@ export const CLS = {
   forced:     {label:'Forced',     color:'#81B64C', sym:'→'}
   // joke classifications register themselves from classification/jokes.js
 };
-export const ORDER=['brilliant','great','best','excellent','good','tricky','book','forced','inaccuracy','miss','mistake','blunder'];
+export const ORDER=['brilliant','great','tricky','best','excellent','good','book','forced','inaccuracy','miss','mistake','blunder'];
 
 /* Small opening book (SAN prefixes). A move is "book" while the game follows one of these lines. */
 export const BOOK = `e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
@@ -105,7 +105,7 @@ export const CFG={
     inaccuracy:65,   // Inaccuracy: below 75 (goodFloor) and >= 65
     mistake:40,      // Mistake: below 65 and >= 40;  Blunder: below 40
   },
-  tricky:{on:true, trapDrop:20, trapMinWin:55, maxBaits:3},   // Tricky = a trap: a tempting reply (capture, check, mate threat, fork/attack) costs the opponent `trapDrop`+ win% and leaves you at `trapMinWin`%+; at most `maxBaits` replies are searched per move
+  tricky:{on:true, goodShare:.10, within:10, trapDrop:20, lines:3},   // Tricky: <10% of the opponent's replies are good (engine lines within `within` win% of the best), a capture that loses by `trapDrop`+ counts as a trap
   swing:10,            // Great: the move changed the outcome by at least this much win%...
   onlyMove:10,         // ...or it beat the next-best move by at least this much
   altWon:97,           // the alternative was already completely winning: nothing special about the move
