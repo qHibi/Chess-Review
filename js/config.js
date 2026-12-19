@@ -35,10 +35,10 @@ export const OPENINGS_URL = 'openings.txt';  // tab-separated: eco, name, pgn, u
 export const CLS = {
   brilliant:  {label:'Brilliant',  color:'#26C2A3', sym:'!!'},
   great:      {label:'Great',      color:'#749BBF', sym:'!'},
-  tricky:     {label:'Tricky',     color:'#7962FA', sym:'!?'},
   best:       {label:'Best',       color:'#81B64C', sym:'★'},
   excellent:  {label:'Excellent',  color:'#81B64C', sym:'✓'},
   good:       {label:'Good',       color:'#C6E8A0', sym:'✓'},
+  tricky:     {label:'Tricky',     color:'#7962FA', sym:'!?'},
   inaccuracy: {label:'Inaccuracy', color:'#F7C631', sym:'?!'},
   miss:       {label:'Miss',       color:'#FF7769', sym:'×'},
   mistake:    {label:'Mistake',    color:'#FFAE64', sym:'?'},
@@ -47,7 +47,7 @@ export const CLS = {
   forced:     {label:'Forced',     color:'#81B64C', sym:'→'}
   // joke classifications register themselves from classification/jokes.js
 };
-export const ORDER=['brilliant','great','tricky','best','excellent','good','book','forced','inaccuracy','miss','mistake','blunder'];
+export const ORDER=['brilliant','great','best','excellent','good','tricky','book','forced','inaccuracy','miss','mistake','blunder'];
 
 /* Small opening book (SAN prefixes). A move is "book" while the game follows one of these lines. */
 export const BOOK = `e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
