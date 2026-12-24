@@ -1,0 +1,61 @@
+/* ---------- Learn openings ---------- */
+.learn-screen{display:grid;justify-content:center;padding:20px}
+.lrn-wrap{width:min(1020px,calc(100vw - 24px));display:flex;flex-direction:column;gap:12px}
+.lrn-wrap section[hidden]{display:none}
+#lSearch{max-width:560px;width:100%;margin:0 auto}
+.lrn-q{width:100%;font-size:15px;padding:10px 12px}
+.lrn-res{align-items:center;gap:10px}
+.lrn-rt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.lrn-rt small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrn-rn{flex:none}
+.lrn-grid{display:grid;grid-template-columns:auto minmax(280px,380px);gap:18px;justify-content:center;align-items:start}
+@media(max-width:900px){.lrn-grid{grid-template-columns:minmax(0,1fr)}}
+.lrn-bcol{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lrn-bcol .board{--size:min(calc(100vw - 24px),600px);margin-top:0}
+.lrn-bar{font-size:13px;font-weight:700;color:var(--mute);padding:2px 2px}
+.lrn-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lrn-title{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.lrn-sub{font-size:12px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.lrn-dots{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.lrn-dots .d{width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.lrn-dots .d.now{background:var(--accent);transform:scale(1.25)}
+.lrn-dots .d.ok{background:#81B64C}.lrn-dots .d.mid{background:#F7C631}.lrn-dots .d.bad{background:#FB4834}
+.lrn-mode{display:flex;gap:6px;flex-wrap:wrap}
+.lrn-mode button{font-size:12px;padding:6px 10px}
+.lrn-tabs{display:flex;gap:6px;margin-bottom:10px}
+.lrn-tabs span{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.lrn-tabs span.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#2a2200);font-weight:700}
+.lrn-c{padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:8px;animation:rise .25s ease}
+.lrn-c h4{margin:0 0 4px;font-size:14px}
+.lrn-c p{margin:4px 0;font-size:13px;line-height:1.45}
+.lrn-c.next{border-left:3px solid var(--accent)}
+.lrn-c.last{border-left:3px solid #7aa6ff}
+.lrn-c.fin,.lrn-c.score{border-left:3px solid #81B64C}
+.lrn-do{color:var(--mute)}
+.lrn-msg{color:#F7C631}
+.lrn-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lrn-br{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lrn-br li{display:grid;grid-template-columns:auto 1fr;gap:0 8px;font-size:13px}
+.lrn-br li span{color:var(--text)}
+.lrn-br li small{grid-column:2;color:var(--mute);font-size:12px}
+.lrn-hints{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+.lrn-hints li{margin-bottom:4px}
+.lrn-live,.lrn-best{color:var(--mute);font-size:12px}
+.lrn-pct{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.lrn-grade{font-size:15px;color:var(--accent);margin:2px 0 6px;font-weight:700}
+.lrn-rows{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.lrn-rows li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;font-size:13px;padding:3px 6px;border-radius:5px;border-left:3px solid var(--line)}
+.lrn-rows li.ok{border-color:#81B64C}.lrn-rows li.mid{border-color:#F7C631}.lrn-rows li.bad{border-color:#FB4834}
+.lrn-rows li span{color:var(--mute)}.lrn-rows li em{font-style:normal;font-weight:700}
+.lrn-glow{position:absolute;inset:0;z-index:1;background:rgba(122,166,255,.38);animation:lrnPulse 1.4s ease-in-out infinite}
+.lrn-glow.to{background:rgba(129,182,76,.45)}
+@keyframes lrnPulse{50%{opacity:.45}}
+.board.shake{animation:lrnShake .28s}
+@keyframes lrnShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+html.calm .lrn-glow,html.calm .board.shake,html.calm .lrn-c{animation:none}
+@media(prefers-reduced-motion:reduce){.lrn-glow,.board.shake,.lrn-c{animation:none}}
+
+.lrn-c.br>summary{cursor:pointer;font-size:14px;font-weight:700;list-style:none}
+.lrn-c.br>summary::-webkit-details-marker{display:none}
+.lrn-c.br>summary::after{content:' ▾';color:var(--mute)}
+.lrn-c.br:not([open])>summary::after{content:' ▸'}

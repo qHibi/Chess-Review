@@ -6,7 +6,7 @@ import {uciOf} from './util.js';
    A move is "book" while the game stays inside the openings file. Three lookups, cheapest first:
    exact move path (names a line), position (handles transpositions), and path prefix (the unnamed
    moves along the way to a named line). The last name seen is kept as the current opening. */
-export const OPEN={path:new Map(),pos:new Map(),pre:new Set(),ok:false,p:null};
+export const OPEN={path:new Map(),pos:new Map(),pre:new Set(),list:[],kids:new Map(),ok:false,p:null};   // list: every row; kids: path -> next moves (used by Learn openings)
 export const epdKey=f=>f.split(' ').slice(0,3).join(' ');   // board, turn, castling (en-passant field differs between tools)
 export function loadOpenings(){
   if(OPEN.p)return OPEN.p;
@@ -18,6 +18,13 @@ export function loadOpenings(){
       OPEN.path.set(uci.join(' '),hit);
       if(!OPEN.pos.has(epdKey(c[4])))OPEN.pos.set(epdKey(c[4]),hit);
       for(let k=1;k<=uci.length;k++)OPEN.pre.add(uci.slice(0,k).join(' '));
+      const san=c[2].replace(/\d+\.(\.\.)?/g,' ').trim().split(/\s+/).filter(Boolean);
+      OPEN.list.push({eco:c[0],name:c[1],uci,san});
+      for(let k=0;k<uci.length;k++){
+        const par=uci.slice(0,k).join(' ');let m=OPEN.kids.get(par);if(!m)OPEN.kids.set(par,m=new Map());
+        let e=m.get(uci[k]);if(!e)m.set(uci[k],e={uci:uci[k],san:san[k],name:null,n:0,row:OPEN.list.length-1});
+        e.n++;if(k===uci.length-1)e.name=c[0]+' '+c[1];
+      }
     }
     OPEN.ok=OPEN.path.size>0;
   }).catch(()=>{OPEN.ok=false});

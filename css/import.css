@@ -6,6 +6,8 @@
 /* ---------- Two screens ---------- */
 body[data-screen=import] .app{display:none}
 body[data-screen=analysis] .import-screen{display:none}
+body[data-screen=learn] .app,body[data-screen=learn] .import-screen{display:none}
+body:not([data-screen=learn]) .learn-screen{display:none}
 .import-screen{display:grid;justify-content:center;padding:20px}
 .imp-wrap{width:min(560px,calc(100vw - 24px));display:flex;flex-direction:column;gap:12px}
 .imp-title{font-size:28px;margin:22px 0 0;letter-spacing:-.02em}

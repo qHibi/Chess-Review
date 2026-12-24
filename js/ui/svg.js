@@ -10,6 +10,7 @@ const P={
   'chevron-down':'<path d="m6 9 6 6 6-6"/>',
   'flip':'<path d="m7 15-4 4 4 4"/><path d="M3 19h14"/><path d="m17 9 4-4-4-4"/><path d="M21 5H7"/>',
   'refresh':'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+  'book':'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5Z"/><path d="M8 7h8M8 11h6"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/>',
   'play':'<path d="m6 3 14 9-14 9z"/>',
   'pause':'<path d="M8 4v16"/><path d="M16 4v16"/>',
   'zap':'<path d="M13 2 3 14h8l-1 8 10-12h-8z"/>',

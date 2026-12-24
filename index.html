@@ -20,13 +20,14 @@
 <link rel="stylesheet" href="css/ui.css">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/loader.css">
+<link rel="stylesheet" href="css/learn.css">
 </head>
 <body data-screen="import">
 <div class="import-screen" id="importScreen">
   <div class="imp-wrap">
     <div class="top">
       <div class="brand"><span class="logo" data-icon="microscope" data-size="22"></span><b>Analysis Board</b></div>
-      <div class="top-btns"><button type="button" id="bSettings2" data-icon="settings">Settings</button></div>
+      <div class="top-btns"><button type="button" id="bLearn" data-icon="book">Learn openings</button><button type="button" id="bSettings2" data-icon="settings">Settings</button></div>
     </div>
     <h1 class="imp-title">Review a game</h1>
     <p class="imp-sub">Paste a PGN or pull a game from Lichess or Chess.com, then analyze it.</p>
@@ -63,6 +64,46 @@
       <div class="status" id="impStatus">Loading engine…</div>
       <button type="button" class="resume" id="bResume" data-icon="chevron-left" hidden>Back to the game on screen</button>
     </div>
+  </div>
+</div>
+
+<div class="learn-screen" id="learnScreen">
+  <div class="lrn-wrap">
+    <div class="top">
+      <div class="brand"><span class="logo" data-icon="book" data-size="22"></span><b>Learn openings</b></div>
+      <div class="top-btns"><button type="button" id="lBack" data-icon="chevron-left">Back</button></div>
+    </div>
+    <section id="lSearch">
+      <h1 class="imp-title">Pick an opening to learn</h1>
+      <p class="imp-sub">Search by name or ECO code (Italian, Sicilian Najdorf, C50 ...). You get a short guided lesson, then a quiz.</p>
+      <div class="card">
+        <input class="imp-in lrn-q" id="lQ" type="search" spellcheck="false" autocomplete="off" placeholder="Search openings">
+        <div class="hint" id="lMsg">Loading the opening list…</div>
+        <div id="lRes"></div>
+      </div>
+    </section>
+    <section id="lPlay" hidden>
+      <div class="lrn-grid">
+        <div class="lrn-bcol">
+          <div class="lrn-bar" id="lBarTop"></div>
+          <div class="board" id="lBoard" aria-label="Lesson board"></div>
+          <div class="lrn-bar" id="lBarBot"></div>
+        </div>
+        <div class="lrn-side">
+          <div class="card lrn-head">
+            <div class="lrn-title" id="lTitle"></div>
+            <div class="lrn-sub" id="lSub"></div>
+            <div class="lrn-dots" id="lDots"></div>
+            <div class="lrn-mode">
+              <button type="button" id="lSide"></button>
+              <button type="button" id="lRestart" data-icon="refresh">Restart</button>
+              <button type="button" id="lOther" data-icon="chevron-left">Other opening</button>
+            </div>
+          </div>
+          <div class="card lrn-body" id="lBody"></div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
